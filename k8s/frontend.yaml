@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: board-frontend
 spec:
-  replicas: 3
+  replicas: 2
   selector:
     matchLabels:
       app: board-frontend
