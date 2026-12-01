@@ -85,7 +85,7 @@ def get_post(post_id: int):
 
 @app.post("/api/posts", status_code=201)
 def create_post(post: PostCreate):
-    now = datetime.datetime.utcnow().isoformat()
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     conn = get_conn()
     cur = conn.execute(
         "INSERT INTO posts (title, content, author, created_at, updated_at) VALUES (?, ?, ?, ?, ?)",
@@ -99,7 +99,7 @@ def create_post(post: PostCreate):
 
 @app.put("/api/posts/{post_id}")
 def update_post(post_id: int, post: PostUpdate):
-    now = datetime.datetime.utcnow().isoformat()
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     conn = get_conn()
     cur = conn.execute("SELECT id FROM posts WHERE id = ?", (post_id,))
     if cur.fetchone() is None:
