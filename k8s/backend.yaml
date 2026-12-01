@@ -12,11 +12,21 @@ spec:
       labels:
         app: board-backend
     spec:
+      nodeSelector:
+        board-data: "true"
       containers:
         - name: board-backend
           image: khaluamilk/board-backend:latest
           ports:
             - containerPort: 8000
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          hostPath:
+            path: /mnt/board-data
+            type: DirectoryOrCreate
 ---
 apiVersion: v1
 kind: Service
